@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youssef Elmorshedy — Video Creator &amp; Video Editor</title>
+<meta name="description" content="Youssef Elmorshedy — Video Creator &amp; Video Editor. Cinematic storytelling, commercial, social media, and branded content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f6f6f4;
+    --text:#141414;
+    --text-soft:#68696a;
+    --border:#e6e6e2;
+    --border-strong:#d7d7d2;
+    --max:1180px;
+    --pad:6vw;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding-left:var(--pad); padding-right:var(--pad);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .35s ease;
+  }
+  header.scrolled{border-bottom-color:var(--border);}
+  nav{
+    max-width:var(--max); margin:0 auto; padding:20px var(--pad);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{font-size:15px; font-weight:600; letter-spacing:-0.01em;}
+  .nav-links{display:flex; gap:36px;}
+  .nav-links a{
+    font-size:14px; color:var(--text-soft); font-weight:500;
+    position:relative; padding-bottom:2px;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px;
+    background:var(--text); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-toggle{display:none; background:none; border:none; cursor:pointer; padding:4px;}
+  .nav-toggle span{display:block; width:22px; height:1.5px; background:var(--text); margin:5px 0; transition:.25s;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:168px var(--pad) 80px;}
+  .hero-inner{max-width:var(--max); margin:0 auto;}
+  .eyebrow{
+    font-size:13px; color:var(--text-soft); font-weight:500;
+    margin-bottom:22px;
+  }
+  h1.name{
+    font-size:clamp(40px, 7vw, 84px);
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.02;
+    margin-bottom:10px;
+  }
+  .role{
+    font-size:clamp(17px, 2vw, 22px);
+    font-weight:500;
+    color:var(--text-soft);
+    margin-bottom:32px;
+  }
+  .hero-statement{
+    font-size:clamp(19px, 2.4vw, 27px);
+    font-weight:400;
+    max-width:680px;
+    letter-spacing:-0.01em;
+    line-height:1.35;
+    color:var(--text);
+    margin-bottom:56px;
+  }
+
+  .hero-video{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#111;
+    border-radius:6px;
+    overflow:hidden;
+    cursor:pointer;
+    border:1px solid var(--border);
+  }
+  .hero-video img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .hero-video:hover img{transform:scale(1.025);}
+  .hero-video-caption{
+    position:absolute; left:24px; bottom:20px; right:24px;
+    display:flex; align-items:flex-end; justify-content:space-between;
+    color:#fff; z-index:2;
+  }
+  .hero-video::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%);
+    z-index:1;
+  }
+  .hero-video-title{font-size:15px; font-weight:600; max-width:70%;}
+  .hero-video-sub{font-size:12.5px; color:rgba(255,255,255,0.75); margin-top:4px;}
+
+  .play-btn{
+    width:60px; height:60px; border-radius:50%;
+    background:rgba(255,255,255,0.94);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .hero-video:hover .play-btn{transform:scale(1.08);}
+  .play-btn svg{width:18px; height:18px; margin-left:2px;}
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:96px var(--pad);}
+  .section-inner{max-width:var(--max); margin:0 auto;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-bottom:48px; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+    padding-bottom:22px;
+  }
+  .section-title{
+    font-size:clamp(26px, 3vw, 34px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+  .section-note{font-size:14px; color:var(--text-soft); max-width:320px;}
+
+  .alt{background:var(--bg-alt);}
+
+  /* ---------- WORK GRID ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px 32px;
+  }
+  .project-card{cursor:pointer; display:block;}
+  .project-thumb{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .project-thumb img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+    opacity:0;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease;
+  }
+  .project-thumb img.loaded{opacity:1;}
+  .project-card:hover .project-thumb img{transform:scale(1.04);}
+  .project-thumb .play-btn{
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:46px; height:46px;
+    background:rgba(255,255,255,0.92);
+  }
+  .project-thumb .play-btn svg{width:14px; height:14px;}
+  .project-thumb::after{
+    content:''; position:absolute; inset:0;
+    background:rgba(0,0,0,0.08);
+    opacity:0; transition:opacity .25s ease;
+  }
+  .project-card:hover .project-thumb::after{opacity:1;}
+  .project-meta{
+    display:flex; align-items:baseline; justify-content:space-between;
+    margin-top:16px; gap:16px;
+  }
+  .project-title{font-size:16.5px; font-weight:600; letter-spacing:-0.01em;}
+  .project-desc{font-size:13.5px; color:var(--text-soft); margin-top:3px;}
+  .project-index{font-size:12.5px; color:var(--text-soft); flex-shrink:0;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .about-label{font-size:14px; color:var(--text-soft); font-weight:500;}
+  .about-text{
+    font-size:clamp(19px, 2.3vw, 25px);
+    font-weight:400;
+    letter-spacing:-0.01em;
+    line-height:1.5;
+    max-width:640px;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-list{border-top:1px solid var(--border);}
+  .service-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .service-name{font-size:19px; font-weight:500; letter-spacing:-0.01em;}
+  .service-num{font-size:13px; color:var(--text-soft);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-title{
+    font-size:clamp(30px, 5vw, 52px);
+    font-weight:700;
+    letter-spacing:-0.025em;
+    max-width:780px;
+    line-height:1.12;
+    margin-bottom:18px;
+  }
+  .contact-sub{
+    font-size:17px; color:var(--text-soft); max-width:480px; margin-bottom:48px;
+  }
+  .contact-buttons{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 24px;
+    border-radius:4px;
+    font-size:14.5px; font-weight:600;
+    border:1px solid var(--text);
+    transition:background .2s ease, color .2s ease;
+  }
+  .btn-solid{background:var(--text); color:#fff;}
+  .btn-solid:hover{background:#000;}
+  .btn-outline{background:transparent; color:var(--text);}
+  .btn-outline:hover{background:var(--text); color:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px var(--pad);
+  }
+  .footer-inner{
+    max-width:var(--max); margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+  }
+  .footer-inner p{font-size:13px; color:var(--text-soft);}
+  .footer-links{display:flex; gap:20px;}
+  .footer-links a{font-size:13px; color:var(--text-soft); transition:color .2s ease;}
+  .footer-links a:hover{color:var(--text);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .work-grid{grid-template-columns:1fr; gap:36px;}
+    .about-grid{grid-template-columns:1fr; gap:16px;}
+  }
+
+  @media (max-width:680px){
+    :root{--pad:6.5vw;}
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0;
+      background:#fff; border-bottom:1px solid var(--border);
+      flex-direction:column; gap:0;
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+    }
+    .nav-links.open{max-height:220px;}
+    .nav-links a{padding:16px var(--pad); border-top:1px solid var(--border); width:100%;}
+    .nav-toggle{display:block;}
+    .hero{padding-top:132px;}
+    section{padding:64px var(--pad);}
+    .contact-buttons{flex-direction:column; align-items:stretch;}
+    .btn{justify-content:center;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--text); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand">Youssef Elmorshedy</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Cairo, Egypt</p>
+      <h1 class="name">Youssef Elmorshedy</h1>
+      <p class="role">Video Creator &amp; Video Editor</p>
+      <p class="hero-statement">I create cinematic visual content that tells stories, builds brands, and captures attention.</p>
+
+      <a class="hero-video" href="https://youtu.be/mu7yAaI9HUs" target="_blank" rel="noopener" aria-label="Watch Cairoface Event 2026 — Vuture Egypt on YouTube">
+        <img src="https://img.youtube.com/vi/mu7yAaI9HUs/maxresdefault.jpg" alt="Cairoface Event 2026 — Vuture Egypt, promo video thumbnail" loading="eager"
+             onerror="this.src='https://img.youtube.com/vi/mu7yAaI9HUs/hqdefault.jpg'">
+        <div class="hero-video-caption">
+          <div>
+            <div class="hero-video-title">Cairoface Event 2026 — Vuture Egypt</div>
+            <div class="hero-video-sub">Promo video · Watch on YouTube ↗</div>
+          </div>
+          <div class="play-btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#141414"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section id="work">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2 class="section-title">Selected Work</h2>
+        <p class="section-note">Editing, color grading, and AI-assisted video production across brand, event, and commercial projects.</p>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="section-inner">
+      <div class="about-grid">
+        <p class="about-label">About</p>
+        <p class="about-text">I'm Youssef Elmorshedy, a Video Creator &amp; Video Editor focused on creating cinematic and engaging visual content for brands, businesses, and social platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-head">
+        <h2 class="section-title">What I Do</h2>
+      </div>
+      <div class="services-list">
+        <div class="service-row"><span class="service-name">Video Editing</span><span class="service-num">01</span></div>
+        <div class="service-row"><span class="service-name">Video Production</span><span class="service-num">02</span></div>
+        <div class="service-row"><span class="service-name">Social Media Content</span><span class="service-num">03</span></div>
+        <div class="service-row"><span class="service-name">Commercial &amp; Branded Content</span><span class="service-num">04</span></div>
+        <div class="service-row"><span class="service-name">Motion Graphics</span><span class="service-num">05</span></div>
+        <div class="service-row"><span class="service-name">AI Video Production</span><span class="service-num">06</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt">
+    <div class="section-inner">
+      <h2 class="contact-title">Let's create something worth watching.</h2>
+      <p class="contact-sub">Have a project, campaign, or idea in mind? Get in touch.</p>
+      <div class="contact-buttons">
+        <a class="btn btn-solid" href="mailto:Yusufemad738@gmail.com">Email Me</a>
+        <a class="btn btn-outline" href="https://wa.me/201125791656" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/yusuf_elmorshedy/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/youssef-elmorshedy-66a0791b6" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2026 Youssef Elmorshedy. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="mailto:Yusufemad738@gmail.com">Email</a>
+      <a href="https://www.instagram.com/yusuf_elmorshedy/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/youssef-elmorshedy-66a0791b6" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+
+  /* ---------------- PROJECT DATA ---------------- */
+  var projects = [
+    { title: "Product promo using AI", desc: "Video editing & AI video production", url: "https://vimeo.com/1171408813?fl=tl&fe=ec" },
+    { title: "Tech Trax ad video", desc: "Video editing", url: "https://vimeo.com/1178300637?fl=tl&fe=ec" },
+    { title: "LOOP Ventures ad", desc: "Video editing", url: "https://vimeo.com/1178298692?fl=tl&fe=ec" },
+    { title: "Cinematic teaser", desc: "Video editing", url: "https://vimeo.com/1178299529?fl=tl&fe=ec" },
+    { title: "Cairo Face Summit — live surgery interviews", desc: "Video editing, color grading", url: "https://youtube.com/shorts/iumqTqM8a1w?feature=share" },
+    { title: "CairoFace live surgery", desc: "Video editing, color grading", url: "https://youtu.be/6MLEBlzBaUo" },
+    { title: "Her By Opal — event recap", desc: "Video editing, color grading", url: "https://youtube.com/shorts/zv_IUeVerc4?feature=share" },
+    { title: "Natix Egypt ad", desc: "Video editing, color grading", url: "https://youtu.be/yO5mDP6pXaw" }
+  ];
+
+  /* ---------------- URL PARSING ---------------- */
+  function parseVideo(url){
+    try{
+      var u = new URL(url);
+      var host = u.hostname.replace('www.','');
+
+      if(host === 'youtu.be'){
+        return { type:'youtube', id: u.pathname.split('/').filter(Boolean)[0] };
+      }
+      if(host.indexOf('youtube.com') !== -1){
+        if(u.pathname.indexOf('/shorts/') === 0){
+          return { type:'youtube', id: u.pathname.split('/').filter(Boolean)[1] };
+        }
+        var v = u.searchParams.get('v');
+        if(v) return { type:'youtube', id:v };
+      }
+      if(host.indexOf('vimeo.com') !== -1){
+        var parts = u.pathname.split('/').filter(Boolean);
+        var id = parts[0];
+        return { type:'vimeo', id:id };
+      }
+    }catch(e){}
+    return null;
+  }
+
+  /* ---------------- RENDER GRID ---------------- */
+  var grid = document.getElementById('workGrid');
+
+  projects.forEach(function(p, i){
+    var meta = parseVideo(p.url);
+    var card = document.createElement('a');
+    card.className = 'project-card';
+    card.href = p.url;
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.setAttribute('aria-label', 'Watch on ' + (meta && meta.type === 'vimeo' ? 'Vimeo' : 'YouTube') + ': ' + p.title);
+
+    var num = String(i+1).padStart(2,'0');
+
+    card.innerHTML =
+      '<div class="project-thumb">' +
+        '<img alt="' + p.title.replace(/"/g,'&quot;') + ' thumbnail" loading="lazy">' +
+        '<div class="play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#141414"><path d="M8 5v14l11-7z"/></svg></div>' +
+      '</div>' +
+      '<div class="project-meta">' +
+        '<div>' +
+          '<div class="project-title">' + p.title + '</div>' +
+          '<div class="project-desc">' + p.desc + '</div>' +
+        '</div>' +
+        '<div class="project-index">' + num + '</div>' +
+      '</div>';
+
+    grid.appendChild(card);
+
+    var img = card.querySelector('img');
+
+    if(meta && meta.type === 'youtube'){
+      img.src = 'https://img.youtube.com/vi/' + meta.id + '/hqdefault.jpg';
+      img.onload = function(){ img.classList.add('loaded'); };
+    } else if(meta && meta.type === 'vimeo'){
+      fetch('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent('https://vimeo.com/' + meta.id))
+        .then(function(r){ return r.json(); })
+        .then(function(data){
+          img.src = data.thumbnail_url;
+          img.classList.add('loaded');
+        })
+        .catch(function(){ /* leave placeholder */ });
+    }
+  });
+
+  /* ---------------- NAV ---------------- */
+  var header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 8){ header.classList.add('scrolled'); }
+    else { header.classList.remove('scrolled'); }
+  });
+
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+
+})();
+</script>
+
+</body>
+</html>
