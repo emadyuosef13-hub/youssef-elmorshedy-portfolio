@@ -55,7 +55,7 @@ header.solid{background:rgba(13,13,14,.78);backdrop-filter:blur(14px) saturate(1
 .menu span::before{content:'';position:absolute;top:6px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .bts{position:absolute;inset:0;z-index:-2}
 /* ambient: the showreel itself, pre-blurred, glowing softly behind the page (synced to the reel card) */
 .bts{background:var(--ink)}
@@ -98,6 +98,25 @@ h1 .serif{font-weight:400;letter-spacing:-.02em}
 .reel-tag span{display:flex;align-items:center;gap:8px}
 .reel-tag i{width:22px;height:22px;border-radius:50%;background:var(--text);display:grid;place-items:center}
 .reel-tag i svg{width:9px;height:9px;margin-left:1px}
+
+/* ---------- latest project ---------- */
+.latest{padding:clamp(28px,4vw,48px) 0 clamp(64px,8vw,104px);scroll-margin-top:76px}
+.latest-grid{display:grid;grid-template-columns:1fr 1fr 1.72fr;gap:18px;align-items:stretch}
+.lt{position:relative;display:block;width:100%;text-align:left;border-radius:16px;overflow:hidden;background:var(--ink-2)}
+.lt.v{aspect-ratio:9/16}.lt.h{aspect-ratio:16/9}
+.lt img,.lt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),opacity .4s}
+.lt video{opacity:0}.lt.on video{opacity:1}
+.lt:hover img,.lt:hover video{transform:scale(1.03)}
+.lt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.72));pointer-events:none}
+.lt-cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.lt-cap b{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.lt-cap small{display:block;font-size:13.5px;color:rgba(243,241,236,.82);margin-top:3px}
+.lt-cap i{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(243,241,236,.94);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.lt:hover .lt-cap i{transform:scale(1.08)}
+.lt-cap svg{width:14px;height:14px;margin-left:2px}
+.latest-side{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-left:clamp(6px,1.6vw,24px)}
+.latest-side h2{margin-bottom:18px}
+.latest-side p{color:rgba(243,241,236,.74);font-size:clamp(15px,1.4vw,17px);max-width:46ch}
 
 /* ---------- clients ---------- */
 .clients{background:var(--paper);color:#151515;padding:clamp(40px,6vw,64px) 0}
@@ -188,6 +207,17 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(6px)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:960px){
+  .latest-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .latest-side{display:contents}
+  .latest-text{grid-column:1/-1;order:-1;margin-bottom:12px}
+  .latest-side .lt{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .lt-cap{left:12px;right:12px;bottom:12px}
+  .lt-cap b{font-size:15.5px}.lt-cap small{font-size:12px}
+  .lt.v .lt-cap i{width:34px;height:34px}.lt.v .lt-cap svg{width:11px;height:11px}
+}
 @media (max-width:860px){
   .hero-in{grid-template-columns:1fr;gap:34px;padding-top:110px}
   .reel{width:min(46vw,230px);order:-1;margin-left:auto;margin-right:6vw}
@@ -251,13 +281,37 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(6px)}
         <p class="lede">I shoot, direct and edit content that makes people stop scrolling — for real estate, brands and live events.</p>
         <div class="btns">
           <button class="btn btn-light" data-play="reel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play showreel</button>
-          <a class="btn btn-ghost" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="#latest">See the latest work</a>
         </div>
       </div>
       <button class="reel" data-play="reel" aria-label="Play showreel with sound">
         <video src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline autoplay preload="metadata"></video>
         <div class="reel-tag"><span><i><svg viewBox="0 0 24 24" fill="#0d0d0e" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i>Showreel 2026</span><span>Sound on</span></div>
       </button>
+    </div>
+  </section>
+
+  <!-- LATEST PROJECT -->
+  <section id="latest" class="latest">
+    <div class="wrap latest-grid">
+        <button class="lt v" data-film="retreat-feedback" aria-label="Play with sound: Guest feedback">
+          <img src="media/work/retreat-feedback.jpg" alt=""><video data-src="media/work/retreat-feedback-loop.mp4" muted loop playsinline preload="none"></video>
+          <span class="lt-cap"><span><b>Guest feedback</b><small>In their own words · 1:01</small></span><i><svg viewBox="0 0 24 24" fill="#0d0d0e" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i></span>
+        </button>
+        <button class="lt v" data-film="retreat-vertical" aria-label="Play with sound: The retreat reel">
+          <img src="media/work/retreat-vertical.jpg" alt=""><video data-src="media/work/retreat-vertical-loop.mp4" muted loop playsinline preload="none"></video>
+          <span class="lt-cap"><span><b>The retreat reel</b><small>Vertical · 1:17</small></span><i><svg viewBox="0 0 24 24" fill="#0d0d0e" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i></span>
+        </button>
+        <div class="latest-side">
+          <div class="latest-text">
+            <h2>A night under <span class="serif">the stars</span></h2>
+            <p>Flex &amp; Glow took a group to the lake in Fayoum for a meteor-shower retreat. I filmed the two days and edited three videos: a reel, a wide film and the guests in their own words.</p>
+          </div>
+          <button class="lt h" data-film="retreat-film" data-w="1" aria-label="Play with sound: The retreat film">
+          <img src="media/work/retreat-film.jpg" alt=""><video data-src="media/work/retreat-film-loop.mp4" muted loop playsinline preload="none"></video>
+          <span class="lt-cap"><span><b>The retreat film</b><small>Horizontal · 0:39</small></span><i><svg viewBox="0 0 24 24" fill="#0d0d0e" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></i></span>
+        </button>
+        </div>
     </div>
   </section>
 
@@ -305,7 +359,7 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(6px)}
         <p class="label" style="color:var(--muted)">About</p>
         <p class="about-text">I'm Youssef — a video creator and editor from Cairo. I plan the story, shoot it on phone, gimbal or cinema setups, and cut the final piece. Years selling property taught me what makes people say <em>yes</em> — now I put it on screen.</p>
         <ul class="xp">
-          <li><b>Video Editor — Loop Ventures</b><span>2025 — now</span></li>
+          <li><b>Video Editor — Loop Ventures</b><span>2025 — 2026</span></li>
           <li><b>Video Creator — RE/MAX The Address</b><span>2024 — 2025</span></li>
           <li><b>Videographer — Real Feels</b><span>2024</span></li>
           <li><b>Property Consultant — RE/MAX, Aqarpedia, Bold Routes, New Avenue</b><span>2021 — 2023</span></li>
@@ -462,6 +516,19 @@ dialog::backdrop{background:rgba(8,8,9,.92);backdrop-filter:blur(6px)}
   dlg.addEventListener('click', function(e){ if (e.target === dlg || e.target === stage) closePlayer(); });
   [].forEach.call(document.querySelectorAll('[data-play="reel"]'), function(b){
     b.addEventListener('click', function(){ openPlayer({reel:1, t:'Showreel 2026', d:'Nawy property tours — shot & edited by Youssef'}); });
+  });
+
+  /* ---------- latest project: silent previews while on screen, sound on click ---------- */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lio = new IntersectionObserver(function(es){ es.forEach(function(e){
+    var v = e.target.querySelector('video');
+    if (!e.isIntersecting || calm){ v.pause(); return; }
+    if (!v.src) v.src = v.dataset.src;
+    var pr = v.play(); if (pr) pr.then(function(){ e.target.classList.add('on'); }).catch(function(){});
+  }); }, {threshold:.25});
+  [].forEach.call(document.querySelectorAll('[data-film]'), function(b){
+    lio.observe(b);
+    b.addEventListener('click', function(){ openPlayer({src:b.dataset.film, w:b.dataset.w, t:'Flex & Glow retreat', d:b.querySelector('b').textContent}); });
   });
 
   /* ---------- header + menu ---------- */
