@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Youssef Elmorshedy, story studio</title>
-<meta name="claude:search" content="A one-page portfolio for a storyteller and motion designer who makes Islamic learning videos. Visitors watch a showreel and four short lesson videos, and scan the services as icon cards with very little text. Calm ivory page with black type, deep emerald and champagne-gold accents.">
+<meta name="claude:search" content="A one-page portfolio for a storyteller and motion designer who makes Islamic learning videos. Visitors watch a showreel and seven lesson videos, and scan the services as icon cards with very little text. Calm ivory page with black type, deep emerald and champagne-gold accents.">
 <meta name="description" content="Islamic learning videos that children watch to the end. Storyteller and motion studio by Youssef Elmorshedy.">
 <meta property="og:title" content="Youssef Elmorshedy, story studio">
 <meta property="og:description" content="Islamic learning videos that children watch to the end.">
@@ -43,6 +43,7 @@ p{margin:0;max-width:56ch}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .tile p{font-size:15px;color:var(--soft)}
 .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.three{grid-auto-columns:minmax(240px,1fr);max-width:1040px;margin:0 auto 34px}
 .lv{scroll-snap-align:start}
 .lv .ph{aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#EEE;box-shadow:0 30px 50px -36px rgba(14,40,32,.5)}
 .lv video{width:100%;height:100%;object-fit:cover;display:block}
@@ -59,7 +60,7 @@ p{margin:0;max-width:56ch}
 .pl svg{width:20px;height:20px;fill:var(--ink)}
 footer{text-align:center;padding:22px;font-size:13.5px;color:var(--soft)}
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.why{grid-template-columns:1fr}}
-@media(max-width:600px){.row{grid-auto-columns:72%}}
+@media(max-width:600px){.row,.three{grid-auto-columns:72%}}
 </style>
 </head>
 <body>
@@ -67,6 +68,10 @@ footer{text-align:center;padding:22px;font-size:13.5px;color:var(--soft)}
   <div class="tag"><i></i>Storyteller &amp; motion studio</div>
   <h1>Youssef Elmorshedy</h1>
   <p>Islamic learning videos that children watch to the end.</p>
+</div></section>
+
+<section class="band" style="padding-top:0;padding-bottom:0"><div class="wrap">
+  <div class="row three" id="new"></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="reel">
@@ -121,7 +126,9 @@ const svg=k=>'<div class="ic"><svg viewBox="0 0 24 24">'+I[k]+'</svg></div>';
 const SVC=[["play","Lesson videos","Quran stories, Aqidah, Sunnah"],["course","Interactive courses","Lessons, quizzes, progress"],["reel","Reels","Instagram, TikTok, YouTube"],["web","Website &amp; app","Explainers and promos"],["brush","Your style","Your colours, your characters"]];
 document.getElementById('svc').innerHTML=SVC.map(s=>'<div class="tile">'+svg(s[0])+'<h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join('');
 const L=[["sulaiman-ant","The ant and Prophet Sulaiman"],["aqidah-is-allah-real","Is Allah real?"],["aqidah-qadr","If Allah knows, why try?"],["five-pillars","The Five Pillars"]];
-document.getElementById('row').innerHTML=L.map(l=>'<div class="lv"><div class="ph"><video controls playsinline preload="none" poster="'+l[0]+'.jpg" src="'+l[0]+'.mp4" aria-label="'+l[1]+'"></video></div><span>'+l[1]+'</span></div>').join('');
+const N=[["aqidah-angels","The unseen world of angels"],["aqidah-dua","Du’a, your secret superpower"],["aqidah-allah-sees","Can Allah see you right now?"]];
+const cards=a=>a.map(l=>'<div class="lv"><div class="ph"><video controls playsinline preload="none" poster="'+l[0]+'.jpg" src="'+l[0]+'.mp4" aria-label="'+l[1]+'"></video></div><span>'+l[1]+'</span></div>').join('');
+document.getElementById('new').innerHTML=cards(N);document.getElementById('row').innerHTML=cards(L);
 const W=[["eye","Watched, not scrolled past","Video reaches far more parents than text posts."],["loop","One video, many uses","Post, ad, website and class."],["up","More free-trial bookings","Every video ends with your next step."]];
 document.getElementById('why').innerHTML=W.map(w=>'<div class="tile">'+svg(w[0])+'<h3>'+w[1]+'</h3><p>'+w[2]+'</p></div>').join('');
 const all=[...document.querySelectorAll('video')];
